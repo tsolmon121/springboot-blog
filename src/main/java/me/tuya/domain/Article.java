@@ -1,3 +1,4 @@
+
 package me.tuya.domain;
 
 import jakarta.persistence.*;
@@ -6,25 +7,36 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.time.LocalDateTime;
+
 @Entity
 @Getter
-@NoArgsConstructor
 @Setter
+@NoArgsConstructor
 public class Article {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column
     private Long id;
+
     private String title;
+
     private String content;
 
+    private LocalDateTime createdAt;
+
     @Builder
-    public Article(String title, String content){
+    public Article(String title, String content) {
         this.title = title;
         this.content = content;
     }
 
-    public void update(String title, String content){
+    @PrePersist
+    public void prePersist() {
+        this.createdAt = LocalDateTime.now();
+    }
+
+    public void update(String title, String content) {
         this.title = title;
         this.content = content;
     }

@@ -49,8 +49,14 @@ public class BlogService {
 //    }
     @Transactional
     public Article updateArticle(Long id, UpdateArticleRequest req) {
-        Article article = blogRepository.findById(id).orElseThrow(()->new IllegalArgumentException("그런 blog 글은 존재하지 않음["+id+"]"));
+
+        Article article = blogRepository.findById(id)
+                .orElseThrow(() ->
+                        new IllegalArgumentException(
+                                "그런 blog 글은 존재하지 않음[" + id + "]"));
+
         article.update(req.getTitle(), req.getContent());
+
         return article;
     }
 }
